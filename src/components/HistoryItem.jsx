@@ -1,9 +1,38 @@
-import { MdDelete } from "react-icons/md";
-export default function HistoryItem() {
+import { MdDelete } from "react-icons/md"
+import { useDispatch, useSelector } from "react-redux"
+import { deleteHistoryItem, restoreHistoryItem } from "../features/InputSlice"
+
+export default function HistoryItem({ item, onCloseSidebar }) {
+  const dispatch = useDispatch()
+  const theme = useSelector((state) => state.input.theme)
+
+  const handleClick = () => {
+    dispatch(restoreHistoryItem(item))
+    onCloseSidebar?.()
+  }
+
   return (
-    <div className='text-white bg-slate-800 m-auto hover:bg-slate-700 h-20 mt-5 w-70 flex flex-col rounded-lg border border-blue-500'>
-        <div className='flex pl-3 overflow-hidden pt-1 '><h3>mesdvsc fyqw9yfqwy fwg fygqw0fgqwegyc   wufhqhwu hfhqwf phwq fheh fq hwfh 8qwhefh  8 qhf8whssage</h3> <span className='relative right-3 text-2xl top-3 text-red-900'><MdDelete/></span></div>
-        <div className='pl-3 mt-1 mb-1 text-xs text-gray-500'>today </div>
-    </div>
+    <button
+      onClick={handleClick}
+      className={`w-full rounded-2xl border px-4 py-3 text-left transition ${theme ? "border-slate-700/60 bg-slate-900/40 text-slate-200 hover:border-slate-600 hover:bg-slate-800/60" : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50"}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <div className="line-clamp-2 text-sm font-medium leading-snug">
+          {item.prompt}
+        </div>
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            dispatch(deleteHistoryItem(item.id))
+          }}
+          className={`flex-shrink-0 text-lg ${theme ? "text-slate-500 hover:text-red-400" : "text-slate-400 hover:text-red-500"} transition`}
+        >
+          <MdDelete />
+        </button>
+      </div>
+      <div className={`mt-2 text-xs ${theme ? "text-slate-500" : "text-slate-400"}`}>
+        {new Date(item.createdAt).toLocaleString()}
+      </div>
+    </button>
   )
 }

@@ -8,6 +8,7 @@ const initialState = {
     loading : false,
     responded : false,
     theme : true,
+    history: [],
 }
 
 export const InputSlice = createSlice({
@@ -34,14 +35,30 @@ export const InputSlice = createSlice({
         },
         setTheme : ((state ,action)=>{
             state.theme = action.payload
-        } )
+        } ),
+    addHistoryItem: (state, action) => {
+      state.history.unshift(action.payload)
+    },
+    deleteHistoryItem: (state, action) => {
+      state.history = state.history.filter((item) => item.id !== action.payload)
+    },
+    restoreHistoryItem: (state, action) => {
+      const item = action.payload
+      state.value = item.prompt
+      state.responseGem = item.responseGem
+      state.responseGroq = item.responseGroq
+      state.responseHug = item.responseHug
+      state.responded = true
+    },
 
         
     }
 })
 
 
-export const {setInput , setLoading , setResponseGem ,setResponseGroq , setResponseHug , setResponded , setTheme} = InputSlice.actions
+export const {setInput , setLoading , setResponseGem ,setResponseGroq , setResponseHug , setResponded , setTheme ,addHistoryItem,
+  deleteHistoryItem,
+  restoreHistoryItem,} = InputSlice.actions
 export default InputSlice.reducer
 
 

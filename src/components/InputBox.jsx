@@ -13,7 +13,7 @@ import { GoogleGenAI } from "@google/genai";
 import Groq from 'groq-sdk';
 import { InferenceClient } from '@huggingface/inference';
 
-
+import { addHistoryItem } from "../features/InputSlice"
 
 
 
@@ -72,12 +72,28 @@ function InputBox() {
         
         
         dispatch(setInput(text))
+        dispatch(addHistoryItem({
+  id: crypto.randomUUID(),
+  prompt: text,
+  responseGem: gemRes.status === "fulfilled"
+    ? (gemRes.value.response ? gemRes.value.response.text() : gemRes.value.text)
+    : "Gemini Server Are OverLoaded",
+  responseGroq: groqRes.status === "fulfilled"
+    ? (groqRes.value.choices[0]?.message?.content || "")
+    : "Llama Server Are OverLoaded",
+  responseHug: hugRes.status === "fulfilled"
+    ? (hugRes.value.choices[0]?.message?.content || "")
+    : "Qwen Server Are OverLoaded",
+  createdAt: new Date().toISOString(),
+}))
        
       } catch (error) {
         alert(error)
         
         dispatch(setReduxResponseGem("Error: Failed to fetch response. Check console."))
+        
       }finally{
+        
         setLoading(false)
         dispatch(setReduxResponded(true))
         dispatch(setReduxLoading(false))
