@@ -15,13 +15,26 @@ function Navbar() {
 
   }
   return (
-    
-      <nav className={` h-13 ${theme?"text-white":"bg-white "} flex justify-between w-screen border border-slate-500`}>
-        <span className='ml-4 text-blue-400 text-4xl flex'> <span className=' text-white '><img className='w-10 h-10'  src={trinity} alt=''/></span> Trinity</span>
-        <ul className='flex mr-10 '>
-          <li className='m-3' onClick={handleTheme}>{theme? <FaMoon/> :<FaRegSun/>}</li>
-          <li className='m-3'><a href="https://github.com/adeedkhann" target="_blank"><FaGithub/></a></li>
-        </ul>
+      <nav className={`w-full border-b ${theme ? "border-slate-800/80" : "border-slate-200"} backdrop-blur`}> 
+        <div className='mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6'>
+          <div className='flex items-center gap-3'>
+            <span className='inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-400/40 bg-slate-900/10'>
+              <img className='h-9 w-9' src={trinity} alt='Trinity logo'/>
+            </span>
+            <div className='leading-tight'>
+              <div className='text-2xl font-semibold tracking-tight text-sky-400'>Trinity</div>
+              <div className={`${theme ? "text-slate-400" : "text-slate-500"} text-xs uppercase tracking-[0.2em]`}>Multi-model console</div>
+            </div>
+          </div>
+          <div className='flex items-center gap-3'>
+            <button onClick={handleTheme} className={`flex h-10 w-10 items-center justify-center rounded-full border ${theme ? "border-slate-700/70 text-slate-200 hover:border-slate-500" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}>
+              {theme ? <FaMoon/> : <FaRegSun/>}
+            </button>
+            <a className={`flex h-10 w-10 items-center justify-center rounded-full border ${theme ? "border-slate-700/70 text-slate-200 hover:border-slate-500" : "border-slate-200 text-slate-600 hover:border-slate-400"}`} href="https://github.com/adeedkhann" target="_blank" rel="noreferrer">
+              <FaGithub/>
+            </a>
+          </div>
+        </div>
       </nav>
     
   )

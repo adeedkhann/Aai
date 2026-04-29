@@ -1,5 +1,7 @@
 import { useRef, useState }  from 'react'
 import { MdContentCopy ,MdCheck } from "react-icons/md";
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { useSelector } from 'react-redux';
 import GemSym from '../assets/GemSym.png';
 import llamaSym from '../assets/LlamaSym.png';
@@ -52,26 +54,25 @@ function LilResponse({Ai}){
   }
   return(
     <div className=''>
-    
-        <div className={`border mt-15 md:h-120 mx-auto flex-col ${theme?"bg-slate-800":"bg-slate-300"} rounded-2xl  md:w-80  flex `}> 
-          <div className='flex gap-2 items-center mx-auto h-15 w-full'>
-            <span className=' mx-3 text-4xl'><img src={Ai.symbol} className='w-10 h-10' alt="" /></span>
-            <div className={`${theme?"text-white":""}`}>
-              <strong className='text-xl '>{Ai.name}</strong>
-              <div className='text-slate-600'>{Ai.own}</div>
-              
-            </div>
-            
+      <div className={`flex h-full flex-col rounded-3xl border ${theme ? "border-slate-800 bg-slate-900/70" : "border-slate-200 bg-white"} shadow-[0_20px_60px_-45px_rgba(15,23,42,0.8)]`}> 
+        <div className='flex items-center gap-3 border-b border-slate-700/40 px-5 py-4'>
+          <span className='flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900/10'>
+            <img src={Ai.symbol} className='h-9 w-9' alt="" />
+          </span>
+          <div className={`${theme ? "text-white" : "text-slate-900"}`}>
+            <div className='text-lg font-semibold'>{Ai.name}</div>
+            <div className={`${theme ? "text-slate-400" : "text-slate-500"} text-xs uppercase tracking-[0.2em]`}>{Ai.own}</div>
           </div>
-          
-          <div ref={divRef} className={`border-y px-2 h-full text-sm overflow-hidden border-gray-500 ${theme?" text-gray-200 ":""} `}>
-            <p className=' tracking-wider'>{Ai.respon}</p>
-          </div>
-          <div className='my-5 mx-auto text-gray-600'>
-            <button onClick={handleCopy}>{copied ?<MdCheck /> : <MdContentCopy/> }</button>
-          </div>
+          <button onClick={handleCopy} className={`ml-auto flex h-9 w-9 items-center justify-center rounded-full border ${theme ? "border-slate-700/80 text-slate-200 hover:border-slate-500" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}>
+            {copied ? <MdCheck /> : <MdContentCopy/>}
+          </button>
         </div>
-      
+        <div ref={divRef} className={`hide-scrollbar h-[420px] overflow-y-auto px-5 py-4 ${theme ? "text-slate-200" : "text-slate-700"}`}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} className={`markdown ${theme ? "markdown-dark" : "markdown-light"}`}>
+            {Ai.respon || ""}
+          </ReactMarkdown>
+        </div>
+      </div>
     </div>
   )
 }
@@ -82,11 +83,9 @@ function LilResponse({Ai}){
 
 
   return (
-    <div className={`flex gap-3 justify-center ${theme?"bg-black":""} md:h-150 md:flex-row flex-col `}>
+    <div className='mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-3'>
       {AiInfo.map((ai , index)=>
-      (<LilResponse Ai={ai} key={index}/>)
-
-      )}
+        (<LilResponse Ai={ai} key={index}/>))}
     </div>
   )
 }

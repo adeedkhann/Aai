@@ -3,19 +3,30 @@ function MainChat() {
   const loading = useSelector((state) => state.input.loading)
   const theme = useSelector((state) => state.input.theme)
   return (
-    <div className={`w-full  ${theme? "bg-black ":"bg-white"}`}>
-      
-      <div className={` ${theme? "text-white ":"text-black"} rounded-lg flex flex-col items-center md:h-105 justify-center `}>
-        <h1 className='text-5xl mb-5'>{loading? "analysing your prompt....." : "Welcome to Trinity"}</h1>
-        <p className={`text-xl ${theme? "text-gray-500 ":"text-gray-700"} `}>Enter a prompt below and get responses from multiple Ai models simultaneouly </p>
-          <p className={`text-xl ${theme? "text-gray-500 ":"text-gray-700"} `}>compare insights from Llama , Gemini and Qwen all in one place.
-        </p>
-        <div className='flex flex-col md:flex-row'>
-          <div className={` px-15 py-5 m-1 ${theme? "bg-slate-700 ":"bg-slate-200"} rounded-lg flex flex-col text-xl`}><strong>Llama </strong><span className={`text-xs ${theme?"text-gray-300":"text-gray-600"} m-auto`}>Meta</span></div>
-          <div className={` px-15 py-5 m-1 ${theme? "bg-slate-700 ":"bg-slate-200"} rounded-lg flex flex-col text-xl`}><strong>Gemini</strong> <span className={`text-xs ${theme?"text-gray-300":"text-gray-600"} m-auto`}>Google</span></div>
-          <div className={` px-15 py-5 m-1 ${theme? "bg-slate-700 ":"bg-slate-200"} rounded-lg flex flex-col text-xl`}><strong>Qwen</strong> <span className={`text-xs ${theme?"text-gray-300":"text-gray-600"} m-auto`}>AliBaba</span></div>
+    <div className='mx-auto flex w-full max-w-6xl flex-col items-center justify-center text-center'>
+      <div className={`${theme ? "text-white" : "text-slate-900"} w-full rounded-3xl border ${theme ? "border-slate-800/70 bg-slate-900/50" : "border-slate-200 bg-white/70"} px-6 py-12 shadow-[0_20px_70px_-50px_rgba(15,23,42,0.8)] sm:px-10 md:py-16`}> 
+        <div className='mx-auto max-w-2xl'>
+          <div className={`${theme ? "text-slate-400" : "text-slate-500"} text-xs uppercase tracking-[0.4em]`}>Trinity Console</div>
+          <h1 className='mt-4 text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl'>
+            {loading ? "Analysing your prompt..." : "Compare three LLMs in one prompt"}
+          </h1>
+          <p className={`${theme ? "text-slate-300" : "text-slate-600"} mt-4 text-base leading-relaxed sm:text-lg`}>
+            Enter a prompt and receive responses from Llama, Gemini, and Qwen instantly. Evaluate tone, reasoning, and accuracy without switching tabs.
+          </p>
         </div>
-
+        <div className='mt-10 grid gap-4 sm:grid-cols-3'>
+          {[
+            { name: "Llama", org: "Meta", accent: "from-amber-500/30" },
+            { name: "Gemini", org: "Google", accent: "from-sky-500/30" },
+            { name: "Qwen", org: "Alibaba", accent: "from-emerald-500/30" },
+          ].map((model) => (
+            <div key={model.name} className={`${theme ? "bg-slate-900/70" : "bg-slate-100"} rounded-2xl border ${theme ? "border-slate-800" : "border-slate-200"} px-6 py-5 text-left`}> 
+              <div className={`h-1 w-16 rounded-full bg-gradient-to-r ${model.accent} to-transparent`}/>
+              <div className='mt-4 text-xl font-semibold'>{model.name}</div>
+              <div className={`${theme ? "text-slate-400" : "text-slate-500"} text-sm`}>{model.org}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

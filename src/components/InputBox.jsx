@@ -33,18 +33,20 @@ function InputBox() {
         setLoading(true)
         dispatch(setReduxLoading(true))
       try {
+          const formattingToolkit = `Formatting Toolkit:\n- Use markdown with ## and ### for hierarchical headings.\n- Bold key names, dates, and achievements for fast skim reading.\n- Convert long lists into bullet points.\n- Use --- to separate distinct eras.\n- Use tables to compare timelines or companies when relevant.\n- Keep the response clear and structured.`
+          const prompt = `${text}\n\n${formattingToolkit}`
           const result =  ai.models.generateContent({
           model: "gemini-2.5-flash", 
-          contents: [{ role: "user", parts: [{ text: `answer in only 150 words " ${text}` }] }],
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
           });
               
           const hugPro = hug.chatCompletion({
           model : "Qwen/Qwen2.5-72B-Instruct",
-          messages : [{role : "user" , content :`answer in only 150 words " ${text}`}],
+          messages : [{role : "user" , content : prompt}],
           max_tokens :500,
           });
           const completion =  groq.chat.completions.create({
-          messages : [{role : "user" , content : `answer in only 150 words "${text}`}],
+          messages : [{role : "user" , content : prompt}],
           model : "llama-3.1-8b-instant",
           })
         const [gemRes, hugRes, groqRes] = await Promise.allSettled([result, hugPro, completion]);
@@ -85,23 +87,29 @@ function InputBox() {
 
 
   return (
-    <div className={` ${theme?"bg-slate-900 text-white ":"bg-white"} pb-2 h-auto flex flex-col md:w-screen w-full`}>
-      <div className='m-auto flex'>
-        <span className='ml-1 md:mx-4 my-4 border-2 px-3 py-2 rounded-lg border-gray-700 hover:border-blue-500'> Llama <span className='text-xs text-gray-400'>(Meta)</span></span>
-        <span className='ml-1 md:mx-4 my-4 border-2 px-3 py-2 rounded-lg border-gray-700 hover:border-blue-500'> Gemini <span className='text-xs text-gray-400'>(Google)</span> </span>
-        <span className='ml-1 my-4 md:mx-4 border-2 px-3 py-2 rounded-lg border-gray-700 hover:border-blue-500'> Qwen <span className='text-xs text-gray-400'>(AliBaba)</span> </span>
-        
-        
-      </div>
-      <div className='flex mx-auto'>
-        <textarea
-        value={text}
-        onChange={(e)=>setText(e.target.value)}
-         className="w-60  md:w-150 p-3 resize-none border border-gray-300 rounded-lg  focus:outline-none focus:ring-2 focus:ring-blue-500 "
-         rows="1"
-         placeholder="Enter your description here..."
-        ></textarea>
-        <button disabled={loading} onClick={fetchResponse} className={`flex ml-3 gap-1  items-center justify-center border ${theme?"border-gray-100 hover:border-blue-500 hover:bg-slate-500":"bg-blue-400 hover:bg-sky-900 text-white border-none"} rounded-lg p-1 `}><span className={`${loading?"text-white":"text-blue-600"}`}><FaTelegramPlane/> </span>{loading? "Generating" :  "Generate"  }</button>
+    <div className={`w-full border-t ${theme ? "border-slate-800 bg-slate-950/80" : "border-slate-200 bg-white/90"} pb-6 pt-4 backdrop-blur`}> 
+      <div className='mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 sm:px-6'>
+        <div className='flex flex-wrap items-center justify-between gap-3'>
+          <div className='flex flex-wrap gap-2'>
+            <span className={`rounded-full border px-4 py-1 text-sm ${theme ? "border-slate-700 text-slate-300" : "border-slate-200 text-slate-600"}`}>Llama <span className='text-xs text-slate-400'>(Meta)</span></span>
+            <span className={`rounded-full border px-4 py-1 text-sm ${theme ? "border-slate-700 text-slate-300" : "border-slate-200 text-slate-600"}`}>Gemini <span className='text-xs text-slate-400'>(Google)</span></span>
+            <span className={`rounded-full border px-4 py-1 text-sm ${theme ? "border-slate-700 text-slate-300" : "border-slate-200 text-slate-600"}`}>Qwen <span className='text-xs text-slate-400'>(Alibaba)</span></span>
+          </div>
+          <div className={`${theme ? "text-slate-400" : "text-slate-500"} text-xs uppercase tracking-[0.3em]`}>Live comparison</div>
+        </div>
+        <div className='flex w-full flex-col gap-3 sm:flex-row'>
+          <textarea
+            value={text}
+            onChange={(e)=>setText(e.target.value)}
+            className={`min-h-[54px] w-full flex-1 resize-none rounded-2xl border px-4 py-3 text-base shadow-sm focus:outline-none focus:ring-2 ${theme ? "border-slate-700 bg-slate-900/70 text-white placeholder:text-slate-500 focus:ring-sky-500/40" : "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:ring-sky-400/40"}`}
+            rows="2"
+            placeholder="Enter your prompt and see three viewpoints..."
+          ></textarea>
+          <button disabled={loading} onClick={fetchResponse} className={`inline-flex h-[54px] items-center justify-center gap-2 rounded-2xl px-5 text-sm font-semibold uppercase tracking-[0.2em] transition ${loading ? "cursor-not-allowed opacity-70" : "hover:-translate-y-0.5"} ${theme ? "border border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-500" : "bg-sky-600 text-white hover:bg-sky-700"}`}>
+            <FaTelegramPlane/>
+            {loading ? "Generating" : "Generate"}
+          </button>
+        </div>
       </div>
     </div>
   )

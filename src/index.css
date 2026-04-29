@@ -1,1 +1,103 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap");
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+	}
+
+	html,
+	body,
+	#root {
+		height: 100%;
+	}
+
+	body {
+		font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: "Newsreader", "Space Grotesk", serif;
+	}
+}
+
+@layer components {
+	.markdown {
+		@apply text-sm leading-relaxed;
+	}
+
+	.markdown h2 {
+		@apply mt-4 text-xl font-semibold tracking-tight;
+	}
+
+	.markdown h3 {
+		@apply mt-3 text-lg font-semibold tracking-tight;
+	}
+
+	.markdown p {
+		@apply mt-3;
+	}
+
+	.markdown ul {
+		@apply mt-3 list-disc pl-5;
+	}
+
+	.markdown ol {
+		@apply mt-3 list-decimal pl-5;
+	}
+
+	.markdown li {
+		@apply mt-1;
+	}
+
+	.markdown hr {
+		@apply my-4 border-slate-700/40;
+	}
+
+	.markdown table {
+		@apply mt-4 w-full border-collapse text-left text-sm;
+	}
+
+	.markdown th {
+		@apply border-b border-slate-700/50 pb-2 text-xs uppercase tracking-wider text-slate-400;
+	}
+
+	.markdown td {
+		@apply border-b border-slate-700/30 py-2 align-top;
+	}
+
+	.markdown strong {
+		@apply font-semibold;
+	}
+
+	.markdown code {
+		@apply rounded bg-slate-800/60 px-1.5 py-0.5 text-xs;
+	}
+
+	.markdown-light hr {
+		@apply border-slate-200;
+	}
+
+	.markdown-light th {
+		@apply border-slate-200 text-slate-500;
+	}
+
+	.markdown-light td {
+		@apply border-slate-200 text-slate-700;
+	}
+
+	.markdown-light code {
+		@apply bg-slate-100 text-slate-700;
+	}
+
+	.hide-scrollbar {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.hide-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+}
